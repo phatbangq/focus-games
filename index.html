@@ -1,104 +1,360 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Focus Games</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Chart.js 4 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <div class="container">
+  <div class="app-container">
 
-    <header class="site-header">
-      <span class="brand">Focus Games</span>
-      <button class="btn" id="theme-toggle" type="button">Chế độ tối</button>
-    </header>
+    <!-- ============================================================
+         SCREEN 1: TRANG CHỦ (FG-IF-001)
+         ============================================================ -->
+    <section id="screen-home" class="screen active" aria-label="Trang chủ">
+      <header class="app-header">
+        <div class="brand" data-nav="home" role="button" tabindex="0">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>Focus Games</span>
+        </div>
+        <div class="header-actions">
+          <button class="pill-btn" data-nav="history">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Lịch sử</span>
+          </button>
+          <button class="pill-btn js-sound-toggle" aria-label="Bật hoặc tắt âm thanh"></button>
+          <button class="pill-btn js-theme-toggle" aria-label="Chuyển đổi chế độ sáng tối"></button>
+        </div>
+      </header>
 
-    <!-- ===== Trang chủ: menu chọn game ===== -->
-    <main id="menu-screen">
-      <section class="intro">
-        <h1>Rèn luyện sự tập trung</h1>
-        <p>Chọn một game, chơi một ván ngắn và xem mình tập trung thế nào qua từng lượt.</p>
-      </section>
+      <div class="hero">
+        <h1>Rèn Luyện Sự Tập Trung</h1>
+        <p>Chọn bài tập nhận thức, chơi một ván ngắn 60 giây và theo dõi tiến độ phản xạ của bạn.</p>
+      </div>
 
-      <ul class="game-list">
-        <li>
-          <button class="game-card" type="button" data-game="stroop">
+      <div class="game-grid">
+        <!-- Stroop Test Card -->
+        <article class="card game-card" data-select-game="stroop" role="button" tabindex="0">
+          <div>
+            <div class="game-card-top">
+              <span class="badge badge-accent">Ức chế phản xạ</span>
+              <span class="badge badge-gold" id="home-best-stroop">Kỷ lục: --</span>
+            </div>
             <h2>Stroop Test</h2>
-            <p>Chọn màu của chữ, không phải nghĩa của chữ.</p>
-            <div class="meta">60 giây</div>
-          </button>
-        </li>
-        <li>
-          <button class="game-card" type="button" data-game="antiarrow">
-            <h2>Anti-arrow</h2>
-            <p>Mũi tên chỉ hướng nào, bấm ngược lại hướng đó.</p>
-            <div class="meta">Tăng tốc dần theo cấp</div>
-          </button>
-        </li>
-      </ul>
-    </main>
+            <p>Chọn màu của chữ hiển thị, kiềm chế thói quen đọc nghĩa của chữ. Rèn luyện sự tỉnh táo trước kích thích gây nhiễu.</p>
+          </div>
+          <div class="game-card-bottom">
+            <span class="game-duration">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Thời lượng: <strong>60 giây</strong>
+            </span>
+            <span class="btn btn-primary" style="padding: 9px 16px; font-size: 0.9rem;">Vào chơi →</span>
+          </div>
+        </article>
 
-    <!-- ===== Khung màn chơi chung (trống, chưa có game) ===== -->
-    <section id="game-screen" class="hidden">
-      <div class="game-top">
-        <button class="btn" id="back-btn" type="button">Về menu</button>
-        <div class="stats">
-          <span>Điểm: <strong id="score">0</strong></span>
-          <span>Thời gian: <strong id="timer">00:00</strong></span>
+        <!-- Anti-arrow Card -->
+        <article class="card game-card" data-select-game="antiarrow" role="button" tabindex="0">
+          <div>
+            <div class="game-card-top">
+              <span class="badge badge-accent">Kìm hãm thị giác</span>
+              <span class="badge badge-gold" id="home-best-antiarrow">Kỷ lục: --</span>
+            </div>
+            <h2>Anti-arrow</h2>
+            <p>Mũi tên chỉ hướng nào, lập tức bấm phím theo hướng ngược lại. Tốc độ sẽ tăng dần theo từng cấp độ chơi.</p>
+          </div>
+          <div class="game-card-bottom">
+            <span class="game-duration">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Thời lượng: <strong>Tăng tốc dần</strong>
+            </span>
+            <span class="btn btn-primary" style="padding: 9px 16px; font-size: 0.9rem;">Vào chơi →</span>
+          </div>
+        </article>
+      </div>
+
+      <footer class="app-footer">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <span class="brand-icon" style="width:26px;height:26px;border-radius:8px;" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <span>Focus Games</span>
+          </div>
+          <p class="footer-note">Điểm tập trung là chỉ số tham khảo. Dữ liệu lưu cục bộ trên máy.</p>
+        </div>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>0353277017</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>170 An Dương Vương, Quy Nhơn Nam, Gia Lai</span>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>the.mt.bronx@gmail.com</span>
+          </div>
+        </div>
+      </footer>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 2: HƯỚNG DẪN & LUYỆN TẬP (FG-IF-004)
+         ============================================================ -->
+    <section id="screen-tutorial" class="screen" aria-label="Hướng dẫn và luyện tập">
+      <header class="app-header">
+        <div class="brand" data-nav="home" role="button" tabindex="0">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>Focus Games</span>
+        </div>
+        <button class="pill-btn" data-nav="home">× Thoát ra menu</button>
+      </header>
+
+      <div class="card tutorial-card">
+        <div class="tutorial-head">
+          <div>
+            <h1 id="tut-title">Luật chơi</h1>
+            <p class="text-muted" style="font-size:0.92rem;">Làm quen và luyện tập thử trước khi vào ván chính thức</p>
+          </div>
+          <span class="badge badge-gold">Thời lượng: 60s</span>
+        </div>
+
+        <div class="rule-box" id="tut-rule"></div>
+
+        <div class="example-box" id="tut-example"></div>
+
+        <div class="practice-box">
+          <div class="practice-header">
+            <span class="practice-title">Luyện tập thử (3 lượt làm quen, không tính giờ, không lưu điểm)</span>
+            <span class="badge badge-accent tabular-nums" id="tut-counter">Lượt 1 / 3</span>
+          </div>
+          <div id="tut-practice-body">
+            <div class="practice-stage" id="tut-stage">
+              <div id="tut-stimulus"></div>
+            </div>
+            <div id="tut-controls"></div>
+            <div class="practice-feedback" id="tut-feedback"></div>
+          </div>
+          <div class="practice-done-banner hidden" id="tut-done-banner">
+            <strong>Hoàn tất 3 lượt làm quen! Bạn đã sẵn sàng.</strong>
+            <button class="btn btn-secondary" id="tut-retry-btn" style="padding:7px 14px; font-size:0.86rem;">Luyện tập lại</button>
+          </div>
+        </div>
+
+        <div class="tutorial-actions">
+          <button class="btn btn-secondary" data-nav="home">Quay lại Trang chủ</button>
+          <div class="tutorial-actions-right">
+            <button class="btn btn-secondary" id="tut-skip-btn">Bỏ qua</button>
+            <button class="btn btn-primary" id="tut-start-btn">Bắt đầu ván thật (60s)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 3 & 4: GAMEPLAY (FG-IF-002 Stroop & FG-IF-003 Anti-arrow)
+         ============================================================ -->
+    <section id="screen-game" class="screen" aria-label="Màn chơi">
+      <div class="game-hud">
+        <div class="hud-group">
+          <button class="pill-btn" id="btn-exit-game">× Thoát</button>
+          <span class="hud-pill level-pill hidden" id="hud-level-wrap">Cấp độ: <strong id="hud-level">Cấp 1 (2000ms)</strong></span>
+        </div>
+        <div class="hud-group">
+          <span class="hud-pill">Điểm: <strong id="score" class="tabular-nums">0</strong></span>
+          <span class="hud-pill" id="hud-combo-wrap">Combo: <strong id="combo" class="tabular-nums">x0</strong></span>
+          <span class="hud-pill">Thời gian: <strong id="timer" class="tabular-nums">01:00</strong></span>
         </div>
       </div>
 
-      <div id="progress-bar"><div id="progress-fill"></div></div>
+      <div class="progress-track" aria-hidden="true">
+        <div id="progress-fill"></div>
+      </div>
 
       <div id="game-frame">
+        <span class="timeout-tag hidden" id="timeout-tag">Bỏ lỡ!</span>
+        <div id="countdown-layer" class="countdown-wrap hidden">
+          <svg class="countdown-ring" viewBox="0 0 132 132">
+            <circle class="countdown-ring-bg" cx="66" cy="66" r="60" />
+            <circle class="countdown-ring-fg" id="countdown-ring-fg" cx="66" cy="66" r="60" />
+          </svg>
+          <span class="countdown-number tabular-nums" id="countdown-number">3</span>
+        </div>
         <div id="stimulus"></div>
-        <p class="controls-hint" id="controls-hint"></p>
+        <div class="trial-meta-line hidden" id="trial-meta-line"></div>
+        <div class="trial-bar-track hidden" id="trial-bar-track">
+          <div id="trial-progress-fill"></div>
+        </div>
       </div>
+
+      <!-- Stroop Controls -->
+      <div id="controls-stroop" class="stroop-controls hidden">
+        <button class="stroop-btn" data-color="red">
+          <span class="stroop-btn-label">ĐỎ</span>
+          <span class="stroop-btn-key">Phím 1 hoặc R</span>
+        </button>
+        <button class="stroop-btn" data-color="blue">
+          <span class="stroop-btn-label">XANH DƯƠNG</span>
+          <span class="stroop-btn-key">Phím 2 hoặc B</span>
+        </button>
+        <button class="stroop-btn" data-color="green">
+          <span class="stroop-btn-label">XANH LÁ</span>
+          <span class="stroop-btn-key">Phím 3 hoặc G</span>
+        </button>
+        <button class="stroop-btn" data-color="yellow">
+          <span class="stroop-btn-label">VÀNG</span>
+          <span class="stroop-btn-key">Phím 4 hoặc Y</span>
+        </button>
+      </div>
+
+      <!-- Anti-arrow Inverted-T Controls -->
+      <div id="controls-antiarrow" class="arrow-pad hidden">
+        <button class="arrow-btn up" data-dir="up" aria-label="Hướng lên">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+        <button class="arrow-btn left" data-dir="left" aria-label="Hướng trái">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="arrow-btn down" data-dir="down" aria-label="Hướng xuống">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <button class="arrow-btn right" data-dir="right" aria-label="Hướng phải">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+
+      <p class="control-hint" id="control-hint"></p>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 5: MÀN KẾT QUẢ VÁN CHƠI (FG-IF-005)
+         ============================================================ -->
+    <section id="screen-results" class="screen" aria-label="Kết quả ván chơi">
+      <header class="app-header" style="margin-bottom:18px;">
+        <div class="brand" data-nav="home" role="button" tabindex="0">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>Focus Games</span>
+        </div>
+        <div class="header-actions">
+          <button class="pill-btn js-sound-toggle" aria-label="Bật hoặc tắt âm thanh"></button>
+          <button class="pill-btn js-theme-toggle" aria-label="Chuyển đổi chế độ sáng tối"></button>
+        </div>
+      </header>
+
+      <div id="results-content"></div>
+    </section>
+
+    <!-- ============================================================
+         SCREEN 6: LỊCH SỬ & THỐNG KÊ (FG-IF-006)
+         ============================================================ -->
+    <section id="screen-history" class="screen" aria-label="Lịch sử và thống kê">
+      <header class="app-header">
+        <div class="brand" data-nav="home" role="button" tabindex="0">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span>Focus Games</span>
+        </div>
+        <div class="header-actions">
+          <button class="pill-btn js-sound-toggle" aria-label="Bật hoặc tắt âm thanh"></button>
+          <button class="pill-btn js-theme-toggle" aria-label="Chuyển đổi chế độ sáng tối"></button>
+          <button class="pill-btn" data-nav="home">Về Trang chủ</button>
+        </div>
+      </header>
+
+      <div class="summary-grid-3">
+        <div class="card summary-card">
+          <div class="summary-card-label">Kỷ lục cao nhất</div>
+          <div class="summary-card-value text-warning tabular-nums" id="hist-best">0 điểm</div>
+        </div>
+        <div class="card summary-card">
+          <div class="summary-card-label">Điểm TB 5 ván gần đây</div>
+          <div class="summary-card-value text-accent tabular-nums" id="hist-avg5">0.0 điểm</div>
+        </div>
+        <div class="card summary-card">
+          <div class="summary-card-label">Tổng số ván đã chơi</div>
+          <div class="summary-card-value tabular-nums" id="hist-total">0 ván</div>
+        </div>
+      </div>
+
+      <div class="card chart-card" style="margin-bottom:18px;">
+        <div class="chart-title">Xu hướng điểm tập trung qua các ván</div>
+        <div class="chart-canvas-wrap" style="height:220px;">
+          <canvas id="chart-history-trend"></canvas>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-tabs" role="tablist">
+          <button class="tab-btn active" data-filter="all">Tất cả bài tập</button>
+          <button class="tab-btn" data-filter="stroop">Stroop Test</button>
+          <button class="tab-btn" data-filter="antiarrow">Anti-arrow</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn btn-secondary" id="btn-export-csv" style="padding:8px 14px; font-size:0.86rem;">Xuất CSV</button>
+          <button class="btn btn-danger-outline" id="btn-clear-history" style="padding:8px 14px; font-size:0.86rem;">Xóa toàn bộ lịch sử</button>
+        </div>
+      </div>
+
+      <div class="card table-card" id="hist-table-wrap"></div>
+      <p class="history-note">Lưu trữ tối đa 50 ván chơi gần nhất trong bộ nhớ trình duyệt (localStorage).</p>
     </section>
 
   </div>
 
-  <script>
-    // GĐ1: chỉ chuyển giữa menu và khung trống + đổi theme. Chưa có logic game.
-    var GAMES = {
-      stroop:    { name: "Stroop Test", hint: "Phím tắt: 1-4 hoặc R, B, G, Y" },
-      antiarrow: { name: "Anti-arrow",  hint: "Phím mũi tên: bấm ngược hướng" }
-    };
+  <!-- ============================================================
+       MODALS
+       ============================================================ -->
+  <div class="modal-backdrop" id="modal-delete" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title">
+    <div class="modal-panel modal-sm">
+      <div class="modal-header">
+        <h2 id="modal-delete-title">Xóa toàn bộ lịch sử?</h2>
+        <button class="pill-btn" data-close-modal="modal-delete" style="padding:4px 10px;">×</button>
+      </div>
+      <p class="text-muted" style="font-size:0.93rem; line-height:1.6;">Hành động này sẽ xóa vĩnh viễn tất cả các ván đã lưu trên trình duyệt này và không thể hoàn tác.</p>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal="modal-delete">Hủy</button>
+        <button class="btn btn-primary" id="btn-confirm-delete" style="background:var(--wrong);">Xóa lịch sử</button>
+      </div>
+    </div>
+  </div>
 
-    var menu = document.getElementById("menu-screen");
-    var game = document.getElementById("game-screen");
-    var themeBtn = document.getElementById("theme-toggle");
+  <div class="modal-backdrop" id="modal-detail" role="dialog" aria-modal="true" aria-labelledby="modal-detail-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-detail-title">Chi tiết ván chơi</h2>
+        <button class="pill-btn" data-close-modal="modal-detail" style="padding:4px 10px;">×</button>
+      </div>
+      <div id="modal-detail-body"></div>
+    </div>
+  </div>
 
-    function showGame(id) {
-      document.getElementById("controls-hint").textContent = GAMES[id].hint;
-      document.title = GAMES[id].name + " | Focus Games";
-      menu.classList.add("hidden");
-      game.classList.remove("hidden");
-    }
-    function showMenu() {
-      document.title = "Focus Games";
-      game.classList.add("hidden");
-      menu.classList.remove("hidden");
-    }
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
-    document.querySelectorAll(".game-card").forEach(function (card) {
-      card.addEventListener("click", function () { showGame(card.dataset.game); });
-    });
-    document.getElementById("back-btn").addEventListener("click", showMenu);
-
-    function applyTheme(t) {
-      if (t === "dark") document.documentElement.setAttribute("data-theme", "dark");
-      else document.documentElement.removeAttribute("data-theme");
-      themeBtn.textContent = t === "dark" ? "Chế độ sáng" : "Chế độ tối";
-    }
-    themeBtn.addEventListener("click", function () {
-      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-    });
-  </script>
+  <!-- Scripts loaded in dependency order (no ES modules) -->
+  <script src="js/common/storage.js"></script>
+  <script src="js/common/audio.js"></script>
+  <script src="js/common/score.js"></script>
+  <script src="js/common/timer.js"></script>
+  <script src="js/stroop.js"></script>
+  <script src="js/antiarrow.js"></script>
+  <script src="js/tutorial.js"></script>
+  <script src="js/stats.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
