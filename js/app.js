@@ -224,8 +224,8 @@
       const trials = this.trials;
 
       if (trials.length < 10) {
-        StatsModule.renderInsufficientData(game, trials.length);
         AppRouter.show('results');
+        StatsModule.renderInsufficientData(game, trials.length);
         return;
       }
 
@@ -237,8 +237,8 @@
       const isNewRecord = prevBest !== null ? session.score > prevBest : true;
       const saved = StorageModule.saveSession(session);
 
-      StatsModule.renderResults(session, { isNewRecord, prevLast, saved });
       AppRouter.show('results');
+      StatsModule.renderResults(session, { isNewRecord, prevLast, saved });
     },
 
     cleanup() {
